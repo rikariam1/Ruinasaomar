@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolha...</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url("https://i.imgur.com/hIi2rxL.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* esconder scrollbar */
+        ::-webkit-scrollbar { width: 0; height: 0; }
+        html { scrollbar-width: none; }
+        body { -ms-overflow-style: none; }
+
+        .container {
+            width: 100%;
+            max-width: 1800px;
+            padding: 20px;
+        }
+
+        .imagens {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .personagem {
+            width: 115%;
+            aspect-ratio: 2 / 3.3;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .conteudo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .personagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .personagem img.base {
+            opacity: 1;
+            position: relative;
+        }
+
+        .personagem img.hover {
+            opacity: 0;
+        }
+
+        /* hover normal */
+        .personagem:hover .conteudo {
+            transform: scale(1.08);
+        }
+
+        .personagem:hover img.base {
+            opacity: 0;
+        }
+
+        .personagem:hover img.hover {
+            opacity: 1;
+        }
+
+        /* estado travado ao clicar */
+        .personagem.ativo .conteudo {
+            transform: scale(1.08);
+        }
+
+        .personagem.ativo img.base {
+            opacity: 0;
+        }
+
+        .personagem.ativo img.hover {
+            opacity: 1;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal.ativo {
+            display: flex;
+        }
+
+        .modal-conteudo {
+            background: #111;
+            color: #fff;
+            max-width: 600px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-conteudo h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .fechar {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .imagens {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .imagens {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="imagens">
+
+        <div class="personagem" onclick="abrirModal(this,
+        'Damian Korven',
+        '→ Dificuldade: 4/5\n→ Cargo: Vigia\n\nDamian Korven é o vigia do navio. Capturado após um embate contra outro navio pirata, passou anos como prisioneiro de Rowan, condenado a limpar o convés e ajudar nos serviços mais pesados. Durante esse tempo, manteve-se calado e observador, sempre atento ao horizonte.\nSua sorte mudou quando percebeu a aproximação de um mar extremamente perigoso e alertou a tempo, salvando toda a tripulação de um destino certo. Desde então, ganhou seu lugar a bordo. Além de vigia, Damian é um combatente experiente, especialista no uso de duas armas, lutando com velocidade e precisão quando o convés se transforma em campo de batalha')">
+            <div class="conteudo">
+                <img class="base" src="https://i.imgur.com/GRvyIKM.png">
+                <img class="hover" src="https://i.imgur.com/lUHfdfK.png">
+            </div>
+        </div>
+
+        <div class="personagem" onclick="abrirModal(this,
+        'Iriam Corvus',
+        '→ Dificuldade: 2/5\n→ Cargo: Timoneiro\n\nIriam Corvus é aquele que guia todos, capaz de conduzir o navio por águas traiçoeiras e mares jamais mapeados. Criado no convés desde a infância, o mar sempre foi sua casa e o leme, sua extensão natural. Timoneiro da embarcação, é reconhecido como um dos melhores pilotos dos mares, famoso por atravessar tempestades e correntes mortais com precisão quase instintiva.\nFilho de pais presos injustamente por tráfico, Iriam foi levado ainda jovem pela Tropa de Cerco Marítima, onde serviu como marujo por anos, aprendendo a sobreviver, obedecer e navegar sob pressão. Seu maior sonho é juntar dinheiro suficiente para pagar a fiança de seus pais e libertá-los. Ele jamais fala sobre o motivo que o fez abandonar a Tropa e aceitar se juntar à tripulação do capitão Rowan, e poucos ousam perguntar, pois há silêncios que pesam tanto quanto o oceano')">
+            <div class="conteudo">
+                <img class="base" src="https://i.imgur.com/UxC26Tg.png">
+                <img class="hover" src="https://i.imgur.com/kOEocxo.png">
+            </div>
+        </div>
+
+        <div class="personagem" onclick="abrirModal(this,
+    'Atlas',
+    '→ Dificuldade: 1/5\n→ Cargo: Imediato\n\nAtlas é o braço direito do capitão, respeitado pela tripulação e temido pelos inimigos. Reconhecido como o Humano Mais Forte, ele é explicitamente considerado o humano natural mais forte fisicamente dos mares. Dizem que seus braços substituem guindastes, pois Atlas empunha canhões de navio como armas, disparando contra inimigos à queima-roupa. Ninguém conhece seu nome verdadeiro; o nome Atlas lhe foi dado pela própria tripulação, em referência à força absurda com que sustenta o navio e seus companheiros.\nPouco se sabe sobre seu passado, apenas que antes de servir sob a bandeira atual já cruzava os mares como mercenário e sobreviveu a batalhas que afundaram tripulações inteiras. Ele não fala dessas histórias, suas cicatrizes falam por ele. Leal até o fim, Atlas não apenas protege o navio, ele é o próprio escudo da tripulação'
+)">
+
+            <div class="conteudo">
+                <img class="base" src="https://i.imgur.com/rGgvt73.png">
+                <img class="hover" src="https://i.imgur.com/gvvHNtE.png">
+            </div>
+        </div>
+
+        <div class="personagem" onclick="abrirModal(this,
+        'Edward Korin',
+        '→ Dificuldade: 3/5\n→ Cargo: Cozinheiro\n\nEdward Korin é o cozinheiro da tripulação, responsável por alimentar corpos e espíritos em meio ao caos dos mares. Filho de Ossian, o deus dos oceanos, Edward é um semideus, embora esse sangue divino jamais tenha lhe garantido respeito. Confundido com um Eredão e tratado como impostor e mentiroso, foi acusado de desonrar o nome dos deuses e acabou preso. Tendo vivido quase toda a vida na miséria, seu destino mudou quando foi visto caminhando sobre os mares para caçar um tubarão com as próprias mãos. O feito não lhe trouxe reverência, apenas medo.\nAcorrentado, foi sentenciado à morte, salvo apenas pela intervenção do capitão Rowan. Edward ainda carrega consigo as correntes de prisioneiro, não como lembrança de culpa, mas de sobrevivência. Seu sonho, porém, é sombrio e profano: encontrar o próprio pai e preparar uma refeição usando o corpo do deus que o abandonou')">
+            <div class="conteudo">
+                <img class="base" src="https://i.imgur.com/xjwhP20.png">
+                <img class="hover" src="https://i.imgur.com/VbJP1Dt.png">
+            </div>
+        </div>
+
+        <div class="personagem" onclick="abrirModal(this,
+        'Mirandina Varnys',
+        '→ Dificuldade: 5/5\n → Cargo: Música\n\n Mirandina Varnys é a música do bando e responsável por manter o ritmo da tripulação. Ela toca uma gaita de boca que ganhou do pai antes de sua morte, um antigo amigo do capitão Rowan. Mirandina cresceu a bordo, convivendo desde cedo com piratas, canhões e batalhas, o que moldou seu comportamento instável.\nEla é conhecida por gostar de explosões, tiros de canhão e barulhos altos, tratando o caos como diversão. Apesar de ser muito atraente, seu jeito inquieto e seus olhares prolongados costumam causar desconforto. Mirandina esconde um segredo tenebroso, algo que nunca comenta e que influencia suas atitudes, mesmo quando parece apenas estar brincando ou tocando música')">
+            <div class="conteudo">
+                <img class="base" src="https://i.imgur.com/EaQcnNJ.png">
+                <img class="hover" src="https://i.imgur.com/UoFpXfm.png">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal" id="modal" onclick="fecharModal(event)">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">✕</span>
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-texto"></p>
+    </div>
+</div>
+
+<script>
+    let personagemAtivo = null;
+
+    function abrirModal(el, nome, texto) {
+        personagemAtivo = el;
+        el.classList.add('ativo');
+
+        document.getElementById('modal-titulo').innerText = nome;
+        document.getElementById('modal-texto').innerText = texto;
+        document.getElementById('modal').classList.add('ativo');
+    }
+
+    function fecharModal(e) {
+        if (!e || e.target.id === 'modal') {
+            document.getElementById('modal').classList.remove('ativo');
+
+            if (personagemAtivo) {
+                personagemAtivo.classList.remove('ativo');
+                personagemAtivo = null;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
